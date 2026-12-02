@@ -16,6 +16,27 @@ router.get("/create", ensureAuthenticated, (req, res) => {
 
 router.post("/create", ensureAuthenticated, async (req, res) => {
   // ⭐ TODO
+  const { title, link, description, subgroup } = req.body;
+  
+  // Validate form data
+  if (!title?.trim() || !subgroup?.trim() ||
+      (!link?.trim() && !description?.trim())) {
+    return res.status(400).send("Please provide all required information.");
+  }
+  
+  const creator = req.user.id;
+
+  const post = await database.createPost(
+    title,
+    link,
+    creator,
+    description,
+    subgroup
+  );
+
+  res.redirect(`/posts/show/${post.id}`);
+
+
 });
 
 router.get("/show/:postid", async (req, res) => {
