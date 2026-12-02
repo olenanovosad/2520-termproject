@@ -32,7 +32,7 @@ const localLogin = new LocalStrategy(
   }
 );
 
-// ⭐ TODO: Passport Types
+// ⭐ TODO: Passport Types 
 passport.serializeUser(function (user, done) {
   console.log("serialize: " + user.id);
   done(null, user.id);

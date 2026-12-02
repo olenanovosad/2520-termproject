@@ -41,6 +41,14 @@
             <%= post.description %>
           </p>
 
+          <% if (user && user.id===post.creator.id) { %>
+            <a role="button" href="/posts/edit/<%= post.id %>">
+              Edit Post
+            </a>
+            <% } %>
+
+
+
     </div>
     </div>
 

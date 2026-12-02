@@ -52,10 +52,37 @@ router.get("/show/:postid", async (req, res) => {
 
 router.get("/edit/:postid", ensureAuthenticated, async (req, res) => {
   // ⭐ TODO
+  const postId = Number(req.params.postid);
+  const post = await database.getPost(postId)
+
+  if (req.user.id!==post.creator.id){
+    return res.status(403).send("You cannot edit this post")
+  }
+
+  res.render("editPost",{post});
+
+
 });
 
 router.post("/edit/:postid", ensureAuthenticated, async (req, res) => {
   // ⭐ TODO
+  const postId = Number(req.params.postid);
+  const post = await database.getPost(postId);
+  const user = req.user;
+
+  if (user.id !== post.creator.id){
+    return res.status(403).send("You can not edit this post")
+  }
+  const {title,link,description,subgroup} = req.body;
+
+  if (!title?.trim() || !subgroup?.trim() ||
+      (!link?.trim() && !description?.trim())) {
+    return res.status(400).send("Please provide all required information.");
+  }
+  await database.editPost(postId,{title,link,description,subgroup})
+
+  res.redirect(`/posts/show/${postId}`)
+
 });
 
 router.get("/deleteconfirm/:postid", ensureAuthenticated, async (req, res) => {

@@ -26,4 +26,10 @@ async function createComment(
     return db.addComment(postId,creator,description)
   }
 
-export { getPosts, createPost,getPost,createComment };
+  async function editPost(postId:number, changes:{title:string, link:string, description:string}){
+
+    return db.editPost(postId,changes)
+
+  }
+
+export { getPosts, createPost,getPost,createComment,editPost };
