@@ -41,6 +41,12 @@ router.post("/create", ensureAuthenticated, async (req, res) => {
 
 router.get("/show/:postid", async (req, res) => {
   // ⭐ TODO
+  const postId = Number(req.params.postid);
+  const post = await database.getPost(postId);
+  const user = req.user;
+
+  res.render("individualPost", { post, user });
+
   res.render("individualPost");
 });
 
@@ -65,6 +71,19 @@ router.post(
   ensureAuthenticated,
   async (req, res) => {
     // ⭐ TODO
+    const postId = Number(req.params.postid);
+    const creator = req.user?.id;
+    const description = req.body.description
+       
+    if (!description?.trim()) {
+      return res.status(400).send("Comment cannot be empty.");
+    }
+
+    await database.createComment(postId,creator,description);
+
+    res.redirect(`/posts/show/${postId}`);
+
+
   }
 );
 

@@ -15,4 +15,15 @@ async function createPost(
   return db.addPost(title, link, creator, description, subgroup);
 }
 
-export { getPosts, createPost };
+async function getPost(id:number){
+  return db.getPost(id);
+}
+
+async function createComment( 
+  postId: number,
+  creator: number,
+  description: string){
+    return db.addComment(postId,creator,description)
+  }
+
+export { getPosts, createPost,getPost,createComment };
