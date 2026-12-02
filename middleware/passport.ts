@@ -5,13 +5,22 @@ import {
   getUserById,
 } from "../controller/userController";
 
+declare global {
+  namespace Express {
+    interface User {
+      id: number;
+      uname: string;
+      password: string;
+    }
+  }
+}
 // ⭐ TODO: Passport Types
 const localLogin = new LocalStrategy(
   {
     usernameField: "uname",
     passwordField: "password",
   },
-  async (uname: any, password: any, done: any) => {
+  async (uname: string, password: string, done) => {
     // Check if user exists in databse
     const user = await getUserByEmailIdAndPassword(uname, password);
     // console.log('passport 13: '+ user.uname);
@@ -24,14 +33,14 @@ const localLogin = new LocalStrategy(
 );
 
 // ⭐ TODO: Passport Types
-passport.serializeUser(function (user: any, done: any) {
+passport.serializeUser(function (user, done) {
   console.log("serialize: " + user.id);
   done(null, user.id);
 });
 
 // ⭐ TODO: Passport Types
-passport.deserializeUser(function (id: any, done: any) {
-  const user = getUserById(id);
+passport.deserializeUser(async function (id: number, done) {
+  const user = await getUserById(id);
   if (user) {
     done(null, user);
   } else {
