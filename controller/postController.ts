@@ -31,5 +31,8 @@ async function createComment(
     return db.editPost(postId,changes)
 
   }
+  async function deletePost(postId: number){
+    return db.deletePost(postId)
+  }
 
-export { getPosts, createPost,getPost,createComment,editPost };
+export { getPosts, createPost,getPost,createComment,editPost,deletePost };

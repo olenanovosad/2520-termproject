@@ -87,10 +87,40 @@ router.post("/edit/:postid", ensureAuthenticated, async (req, res) => {
 
 router.get("/deleteconfirm/:postid", ensureAuthenticated, async (req, res) => {
   // ⭐ TODO
+  const postId = Number(req.params.postid);
+  const post = await database.getPost(postId);
+  const user = req.user;
+
+  if (user.id !== post.creator.id){
+    return res.status(403).send("You can not delete this post")
+  }
+  res.render("deleteConfirm",{post})
 });
 
 router.post("/delete/:postid", ensureAuthenticated, async (req, res) => {
   // ⭐ TODO
+  const postId = Number(req.params.postid)
+  const post = await database.getPost(postId)
+  const user = req.user
+  const decision = req.body.decision;
+
+  if (user.id !== post.creator.id){
+    return res.status(403).send("You can not delete this post")
+  }
+
+  if (decision === "cancel"){
+    return res.redirect(`/posts/show/${postId}`)
+  }
+  if (decision=== "delete"){
+    const subgroup = post.subgroup
+    await database.deletePost(postId)
+    return res.redirect(`/subs/show/${encodeURIComponent(subgroup)}`)
+  }
+  return res.status(400).send("Invalid deletion decision")
+ 
+
+
+
 });
 
 router.post(
