@@ -1,7 +1,7 @@
 import * as db from "../fake-db";
 
 // Make calls to your db from this file!
-async function getPosts(n = 5, sub = undefined) {
+async function getPosts(n = 5, sub?: string) {
   return db.getPosts(n, sub).map(post=> db.decoratePost(post));
 }
 
@@ -34,5 +34,9 @@ async function createComment(
   async function deletePost(postId: number){
     return db.deletePost(postId)
   }
-
-export { getPosts, createPost,getPost,createComment,editPost,deletePost };
+  
+   async function getSubs() {
+    return db.getSubs();
+    
+  }
+export { getPosts, createPost,getPost,createComment,editPost,deletePost, getSubs };
