@@ -144,4 +144,26 @@ router.post(
   }
 );
 
+router.post(
+  "/vote/:postid",
+  ensureAuthenticated,
+  async(req,res) =>{
+    const postId = Number(req.params.postid)
+    const userId = req.user.id 
+    const rawValue = req.body.setvoteto;
+    const allowedValue = ["1","+1","-1","0"]
+
+    if (!allowedValue.includes(rawValue)){
+      return res.status(400).send("Invalid voting Value")
+    }
+    const value = Number(rawValue);
+
+    await database.setVote(userId,postId,value)
+
+    res.redirect(`/posts/show/${postId}`)
+
+
+  }
+)
+
 export default router;

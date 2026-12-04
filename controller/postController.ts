@@ -39,4 +39,8 @@ async function createComment(
     return db.getSubs();
     
   }
-export { getPosts, createPost,getPost,createComment,editPost,deletePost, getSubs };
+
+  async function setVote(userId:number,postId:number,value:number){
+    return db.setVote(userId,postId,value)
+  }
+export { getPosts, createPost,getPost,createComment,editPost,deletePost, getSubs, setVote };

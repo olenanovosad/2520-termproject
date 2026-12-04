@@ -3,3 +3,13 @@
   justify-content: space-between;
   align-items: flex-start;
 }
+.vote-button {
+  background-color: transparent;
+  color: #1689ac;
+  border: 1px solid #1689ac;
+}
+
+.vote-active {
+  background-color: #1689ac;
+  color: white;
+}

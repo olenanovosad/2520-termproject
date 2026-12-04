@@ -85,11 +85,36 @@ function getVotesForPost(post_id) {
   return votes.filter((vote) => vote.post_id === post_id);
 }
 
+function setVote(userId:number,postId:number,value:number){
+  const existingIndex = votes.findIndex(vote =>
+    vote.user_id===userId && vote.post_id === postId)
+
+  if (value === 0){
+    if (existingIndex !==-1){
+      votes.splice(existingIndex,1)
+    }
+    return
+  }
+
+  if (existingIndex !== -1){
+    votes[existingIndex].value = value;
+
+    return
+  }
+ votes.push({user_id: userId,post_id: postId,value});
+
+  }
+
+
 function decoratePost(post) {
+  const postVotes = getVotesForPost(post.id);
+  const voteTotal = postVotes.reduce((sum, vote) => sum + vote.value, 0);
+  
   post = {
     ...post,
     creator: users[post.creator],
-    votes: getVotesForPost(post.id),
+    votes: postVotes,
+    voteTotal: voteTotal,
     comments: Object.values(comments)
       .filter((comment) => comment.post_id === post.id)
       .map((comment) => ({ ...comment, creator: users[comment.creator] })),
@@ -178,4 +203,5 @@ export {
   getSubs,
   addComment,
   decoratePost,
+  setVote
 };

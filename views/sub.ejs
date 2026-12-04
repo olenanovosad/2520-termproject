@@ -12,9 +12,13 @@
 
 <body>
   <main>
-    <div class="authOptions">
-         <h1>Subgroup: <%= subname %></h1>
-      <a role="button" href="/posts">Home</a>
+    <main>
+      <div class="authOptions">
+        <h1>Subgroup: <%= subname %>
+        </h1>
+        <a role="button" href="/posts">Home</a>
+      </div>
+
       <div>
         <% posts.forEach(post=> { %>
 
@@ -23,17 +27,39 @@
               <%= post.title %>
             </a>
 
-            <p>Posted by: <%= post.creator.uname %>
+            <p>Votes: <%= post.voteTotal %>
             </p>
 
-            <p>
-              <%= post.description %>
-            </p>
+            <% if (user) { %>
+              <% const userVote=post.votes.find(vote=> vote.user_id === user.id); %>
+
+                <form action="/posts/vote/<%= post.id %>" method="post">
+
+                  <button type="submit" name="setvoteto"
+                    class="vote-button <%= userVote?.value === 1 ? 'vote-active' : '' %>"
+                    value="<%= userVote?.value === 1 ? 0 : 1 %>">
+                    Up
+                  </button>
+
+                  <button type="submit" name="setvoteto"
+                    class="vote-button <%= userVote?.value === -1 ? 'vote-active' : '' %>"
+                    value="<%= userVote?.value === -1 ? 0 : -1 %>">
+                    Down
+                  </button>
+
+                </form>
+                <% } %>
+
+                  <p>Posted by: <%= post.creator.uname %>
+                  </p>
+                  <p>
+                    <%= post.description %>
+                  </p>
           </div>
 
           <% }); %>
       </div>
-    </div>
+    </main>
   </main>
 </body>
 

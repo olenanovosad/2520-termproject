@@ -21,32 +21,57 @@
       <h2>
         <%= post.title %>
       </h2>
-
-      <p>Posted by: <%= post.creator.uname %>
+      <p>Votes: <%= post.voteTotal %>
       </p>
 
-      <p>Posted on: <%= new Date(post.timestamp).toLocaleString() %>
-      </p>
+      <% if (user) { %>
 
-      <p>Subgroup: <%= post.subgroup %>
-      </p>
+        <% const userVote=post.votes.find(vote=> vote.user_id === user.id); %>
 
-      <% if (post.link) { %>
-        <a href="<%= post.link %>">
-          <%= post.link %>
-        </a>
-        <% } %>
+          <form action="/posts/vote/<%= post.id %>" method="post">
 
-          <p>
-            <%= post.description %>
-          </p>
+            <button type="submit" name="setvoteto" class="vote-button <%= userVote?.value === 1 ? 'vote-active' : '' %>"
+              value="<%= userVote?.value === 1 ? 0 : 1 %>">
+              Up
+            </button>
 
-          <% if (user && user.id===post.creator.id) { %>
-            <a role="button" href="/posts/edit/<%= post.id %>">
-              Edit Post
-            </a>
-            <a role ="button" href="/posts/deleteconfirm/<%=post.id%>">Delete Post</a>
-            <% } %>
+            <button type="submit" name="setvoteto"
+              class="vote-button <%= userVote?.value === -1 ? 'vote-active' : '' %>"
+              value="<%= userVote?.value === -1 ? 0 : -1 %>">
+              Down
+            </button>
+
+          </form>
+
+          <% } %>
+
+
+
+            <p>Posted by: <%= post.creator.uname %>
+            </p>
+
+            <p>Posted on: <%= new Date(post.timestamp).toLocaleString() %>
+            </p>
+
+            <p>Subgroup: <%= post.subgroup %>
+            </p>
+
+            <% if (post.link) { %>
+              <a href="<%= post.link %>">
+                <%= post.link %>
+              </a>
+              <% } %>
+
+                <p>
+                  <%= post.description %>
+                </p>
+
+                <% if (user && user.id===post.creator.id) { %>
+                  <a role="button" href="/posts/edit/<%= post.id %>">
+                    Edit Post
+                  </a>
+                  <a role="button" href="/posts/deleteconfirm/<%=post.id%>">Delete Post</a>
+                  <% } %>
 
 
 
